@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>School E-Result System</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
+
+  .login-container {
+    max-width: 450px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
+
+  .login-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  .login-header h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  .login-header p {
+    font-size: 1em;
+    opacity: 0.9;
+  }
+
+  .login-body {
+    padding: 40px 30px;
+  }
+
+  .role-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .role-card {
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+  }
+  .role-card:hover {
+    border-color: #667eea;
+    background: #f0f7ff;
+    transform: translateY(-2px);
+  }
+  .role-card.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+  .role-card .icon {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  .role-card .title {
+    font-weight: 600;
+    font-size: 1em;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-left h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+  }
+  .header-left p {
+    font-size: 1.1em;
+    opacity: 0.9;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .user-info {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .user-info .role {
+    font-size: 0.9em;
+    opacity: 0.9;
+  }
+  .user-info .name {
+    font-size: 1.2em;
+    font-weight: 600;
+  }
+
+  .tabs {
+    display: flex;
+    background: #f5f5f5;
+    border-bottom: 2px solid #ddd;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: #f5f5f5;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s;
+    min-width: 150px;
+  }
+  .tab-btn.active {
+    background: white;
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+  }
+  .tab-btn:hover {
+    background: #efefef;
+  }
+  .tab-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tab-content {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.3s;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .form-section {
+    margin-bottom: 30px;
+  }
+  .form-section h2 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+  }
+  input, select, textarea {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+  }
+
+  .logo-preview, .passport-preview, .signature-preview {
+    margin-top: 10px;
+    border-radius: 8px;
+    object-fit: contain;
+    border: 2px solid #ddd;
+    padding: 5px;
+    background: #f9f9f9;
+  }
+  .logo-preview {
+    width: 150px;
+    height: 150px;
+  }
+  .passport-preview {
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+  }
+  .signature-preview {
+    width: 150px;
+    height: 80px;
+  }
+
+  .subject-entry {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+  }
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: end;
+  }
+
+  .domain-section {
+    background: #f0f7ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  }
+  .btn-secondary {
+    background: #ddd;
+    color: #333;
+  }
+  .btn-secondary:hover {
+    background: #ccc;
+  }
+  .btn-danger {
+    background: #ff6b6b;
+    color: white;
+    padding: 8px 15px;
+    font-size: 0.9em;
+  }
+  .btn-danger:hover {
+    background: #ff5252;
+  }
+  .btn-print {
+    background: #4caf50;
+    color: white;
+  }
+  .btn-print:hover {
+    background: #45a049;
+  }
+  .btn-logout {
+    background: #ff6b6b;
+    color: white;
+    padding: 10px 20px;
+  }
+  .btn-logout:hover {
+    background: #ff5252;
+  }
+
+  .result-card {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #667eea;
+  }
+  .result-header {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .result-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+  }
+  .result-item label {
+    color: #999;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+    display: block;
+  }
+  .result-item .value {
+    color: #667eea;
+    font-size: 1.5em;
+    font-weight: 700;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.95em;
+  }
+  th {
+    background: #667eea;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+  }
+  tr:hover {
+    background: #f5f5f5;
+  }
+
+  .grade-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-align: center;
+    min-width: 30px;
+  }
+  .grade-A { background: #d4edda; color: #155724; }
+  .grade-B { background: #cfe2ff; color: #084298; }
+  .grade-C { background: #fff3cd; color: #664d03; }
+  .grade-D { background: #f8d7da; color: #842029; }
+  .grade-F { background: #f5c2c7; color: #842029; }
+
+  .rating-5 { background: #d4edda; color: #155724; }
+  .rating-4 { background: #cfe2ff; color: #084298; }
+  .rating-3 { background: #fff3cd; color: #664d03; }
+  .rating-2 { background: #f8d7da; color: #842029; }
+  .rating-1 { background: #f5c2c7; color: #842029; }
+
+  .error {
+    background: #ffebee;
+    color: #c62828;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ff6b6b;
+  }
+  .success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4caf50;
+  }
+  .info {
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #2196f3;
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+  .stat-card .icon {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+  .stat-card .number {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .stat-card .label {
+    font-size: 1em;
+    opacity: 0.9;
+  }
+
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .tabs, .btn-group, button, .no-print {
+      display: none !important;
+    }
+    .container {
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      text-align: center;
+    }
+    .header-right {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .header-left h1 {
+      font-size: 1.8em;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .subject-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tab-btn {
+      min-width: 120px;
+      font-size: 0.9em;
+    }
+    .role-selector {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .print-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 15px;
+  }
+  .print-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .print-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+  }
+  .print-school-info h1 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 5px;
+  }
+  .print-school-info p {
+    color: #666;
+    font-size: 0.9em;
+    margin: 2px 0;
+  }
+  .print-passport {
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+  }
+  .signatures-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+    page-break-inside: avoid;
+  }
+  .signature-box {
+    text-align: center;
+  }
+  .signature-img {
+    width: 150px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #333;
+  }
+</style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-container">
+    <div class="login-header">
+      <h1>📊 E-Result System</h1>
+      <p>Secure Login Portal</p>
+    </div>
+    <div class="login-body">
+      <h3 style="color: #667eea; margin-bottom: 20px; text-align: center;">Select Your Role</h3>
+      
+      <div id="loginMessage"></div>
+
+      <div class="role-selector">
+        <div class="role-card" onclick="selectRole('admin')">
+          <div class="icon">👨‍💼</div>
+          <div class="title">Administrator</div>
+        </div>
+        <div class="role-card" onclick="selectRole('teacher')">
+          <div class="icon">👨‍🏫</div>
+          <div class="title">Subject Teacher</div>
+        </div>
+        <div class="role-card" onclick="selectRole('counsellor')">
+          <div class="icon">🧑‍⚕️</div>
+          <div class="title">Counsellor</div>
+        </div>
+        <div class="role-card" onclick="selectRole('student')">
+          <div class="icon">👨‍🎓</div>
+          <div class="title">Student</div>
+        </div>
+      </div>
+
+      <div id="loginForm" style="display: none;">
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label id="usernameLabel">Username</label>
+          <input type="text" id="username" placeholder="Enter username" />
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter password" />
+        </div>
+        <div id="teacherClassSelect" style="display: none; margin-bottom: 20px;">
+          <div class="form-group">
+            <label>Select Class</label>
+            <select id="teacherClass">
+              <option>SS1</option>
+              <option>SS2</option>
+              <option>SS3</option>
+              <option>JSS1</option>
+              <option>JSS2</option>
+              <option>JSS3</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="login()">Login</button>
+        <button class="btn-secondary" style="width: 100%;" onclick="backToRoles()">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Screen -->
+  <div id="mainScreen" class="container" style="display: none;">
+    <div class="header">
+      <div class="header-left">
+        <h1>📊 School E-Result System</h1>
+        <p>Comprehensive Academic Performance Management</p>
+      </div>
+      <div class="header-right">
+        <div class="user-info">
+          <div class="role" id="userRole"></div>
+          <div class="name" id="userName"></div>
+        </div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabsContainer"></div>
+
+    <!-- Dashboard Tab -->
+    <div id="dashboard" class="tab-content">
+      <div class="form-section">
+        <h2>Dashboard Overview</h2>
+        <div id="dashboardContent"></div>
+      </div>
+    </div>
+
+    <!-- School Setup Tab -->
+    <div id="school" class="tab-content">
+      <div class="form-section">
+        <h2>School Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>School Name</label>
+            <input type="text" id="schoolName" placeholder="Enter school name" />
+          </div>
+          <div class="form-group">
+            <label>School Address</label>
+            <input type="text" id="schoolAddress" placeholder="Enter school address" />
+          </div>
+          <div class="form-group">
+            <label>School Email</label>
+            <input type="email" id="schoolEmail" placeholder="Enter school email" />
+          </div>
+          <div class="form-group">
+            <label>School Phone</label>
+            <input type="tel" id="schoolPhone" placeholder="Enter school phone" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>School Logo</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Upload Logo</label>
+              <input type="file" id="schoolLogo" accept="image/*" />
+              <img id="logoPreview" class="logo-preview" style="display:none;" alt="School Logo" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Principal Information</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Principal Name</label>
+              <input type="text" id="principalName" placeholder="Enter principal name" />
+            </div>
+            <div class="form-group">
+              <label>Principal Signature</label>
+              <input type="file" id="principalSignature" accept="image/*" />
+              <img id="principalSigPreview" class="signature-preview" style="display:none;" alt="Principal Signature" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Form Master/Mistress Information</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Form Master/Mistress Name</label>
+              <input type="text" id="formMasterName" placeholder="Enter form master/mistress name" />
+            </div>
+            <div class="form-group">
+              <label>Form Master/Mistress Signature</label>
+              <input type="file" id="formMasterSignature" accept="image/*" />
+              <img id="formMasterSigPreview" class="signature-preview" style="display:none;" alt="Form Master Signature" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" type="button" onclick="saveSchoolInfo()">💾 Save School Information</button>
+      </div>
+    </div>
+
+    <!-- Student Input Tab -->
+    <div id="input" class="tab-content">
+      <div class="form-section">
+        <h2>Student Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter full name" />
+          </div>
+          <div class="form-group">
+            <label>Admission Number</label>
+            <input type="text" id="admNo" placeholder="e.g., DI247161" />
+          </div>
+          <div class="form-group">
+            <label>Class</label>
+            <select id="className">
+              <option>SS1</option>
+              <option>SS2</option>
+              <option>SS3</option>
+              <option>JSS1</option>
+              <option>JSS2</option>
+              <option>JSS3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Term</label>
+            <select id="term">
+              <option>1st Term</option>
+              <option>2nd Term</option>
+              <option>3rd Term</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Session</label>
+            <input type="text" id="session" placeholder="e.g., 2024/2025" />
+          </div>
+          <div class="form-group">
+            <label>Student Passport (photo)</label>
+            <input type="file" id="studentPassport" accept="image/*" />
+            <img id="passportPreview" class="passport-preview" style="display:none" alt="Student Passport" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Subjects and Scores</h2>
+        <div id="subjectsContainer"></div>
+        <button class="btn-primary" type="button" onclick="addSubject()">+ Add Subject</button>
+      </div>
+
+      <div class="form-section">
+        <h2>Affective Domain (Character & Conduct) - Rate 1-5</h2>
+        <div class="domain-section">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Punctuality</label>
+              <select id="affectivePunctuality">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Honesty</label>
+              <select id="affectiveHonesty">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Obedience</label>
+              <select id="affectiveObedience">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Cooperation</label>
+              <select id="affectiveCooperation">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Psychomotor Domain (Skills & Abilities) - Rate 1-5</h2>
+        <div class="domain-section">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Sports & Games</label>
+              <select id="psychomotorSports">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Handwriting & Neatness</label>
+              <select id="psychomotorHandwriting">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Artistic Skills</label>
+              <select id="psychomotorArtistic">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Musical Skills</label>
+              <select id="psychomotorMusical">
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" type="button" onclick="saveData()">Save Student Data</button>
+        <button class="btn-secondary" type="button" onclick="clearForm()">Clear Form</button>
+      </div>
+    </div>
+
+    <!-- Compute Results Tab -->
+    <div id="compute" class="tab-content">
+      <div class="form-section">
+        <h2>Grade Configuration</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Grade A Range</label>
+            <input type="text" value="80 - 100" readonly style="background: #f0f7ff;" />
+          </div>
+          <div class="form-group">
+            <label>Grade B Range</label>
+            <input type="text" value="70 - 79" readonly style="background: #f0f7ff;" />
+          </div>
+          <div class="form-group">
+            <label>Grade C Range</label>
+            <input type="text" value="60 - 69" readonly style="background: #f0f7ff;" />
+          </div>
+          <div class="form-group">
+            <label>Grade D Range</label>
+            <input type="text" value="50 - 59" readonly style="background: #f0f7ff;" />
+          </div>
+          <div class="form-group">
+            <label>Grade F Range</label>
+            <input type="text" value="0 - 49" readonly style="background: #f0f7ff;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" type="button" onclick="computeResults()">📊 Compute Results</button>
+      </div>
+
+      <div id="computeMessage"></div>
+    </div>
+
+    <!-- View Results Tab -->
+    <div id="view" class="tab-content">
+      <div id="resultsContainer"></div>
+    </div>
+
+    <!-- Counsellor Tab -->
+    <div id="counsellor" class="tab-content">
+      <div class="form-section">
+        <h2>Student Counselling Records</h2>
+        <div id="counsellorContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = '/api';
+    let authToken = localStorage.getItem('authToken');
+    let currentUser = null;
+    let selectedRole = null;
+
+    const domainRemarks = {
+      5: "Excellent",
+      4: "Very Good",
+      3: "Good",
+      2: "Fair",
+      1: "Poor"
+    };
+
+    // API helper function
+    async function apiCall(endpoint, method = 'GET', data = null) {
+      const options = {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      };
+
+      if (authToken) {
+        options.headers['Authorization'] = `Bearer ${authToken}`;
+      }
+
+      if (data) {
+        options.body = JSON.stringify(data);
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'API Error');
+        }
+
+        return result;
+      } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+      }
+    }
+
+    // Show message
+    function showMessage(message, type = 'error') {
+      const messageDiv = document.getElementById('loginMessage');
+      messageDiv.innerHTML = `<div class="${type}">${message}</div>`;
+      setTimeout(() => {
+        messageDiv.innerHTML = '';
+      }, 5000);
+    }
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active'));
+      event.target.closest('.role-card').classList.add('active');
+      
+      document.getElementById('loginForm').style.display = 'block';
+      
+      if (role === 'teacher') {
+        document.getElementById('teacherClassSelect').style.display = 'block';
+        document.getElementById('usernameLabel').textContent = 'Teacher ID';
+      } else if (role === 'student') {
+        document.getElementById('usernameLabel').textContent = 'Admission Number';
+        document.getElementById('teacherClassSelect').style.display = 'none';
+      } else {
+        document.getElementById('usernameLabel').textContent = 'Username';
+        document.getElementById('teacherClassSelect').style.display = 'none';
+      }
+    }
+
+    function backToRoles() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active'));
+      selectedRole = null;
+    }
+
+    async function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!username || !password) {
+        showMessage('Please enter both username and password', 'error');
+        return;
+      }
+
+      if (!selectedRole) {
+        showMessage('Please select a role first', 'error');
+        return;
+      }
+
+      try {
+        const response = await apiCall('/auth/login', 'POST', { username, password });
+        
+        authToken = response.token;
+        localStorage.setItem('authToken', authToken);
+        currentUser = response.user;
+        currentUser.displayRole = {
+          admin: 'Administrator',
+          teacher: 'Subject Teacher',
+          counsellor: 'Counsellor',
+          student: 'Student'
+        }[selectedRole];
+
+        if (selectedRole === 'teacher') {
+          currentUser.assignedClass = document.getElementById('teacherClass').value;
+          currentUser.name = `${currentUser.name} (${currentUser.assignedClass})`;
+        }
+
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainScreen').style.display = 'block';
+        
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userRole').textContent = currentUser.displayRole;
+        
+        setupTabs();
+        switchTab(null, 'dashboard', true);
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    }
+
+    function logout() {
+      authToken = null;
+      localStorage.removeItem('authToken');
+      currentUser = null;
+      selectedRole = null;
+      document.getElementById('mainScreen').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'block';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      backToRoles();
+    }
+
+    function setupTabs() {
+      const rolePermissions = {
+        admin: ['dashboard', 'school', 'input', 'compute', 'view'],
+        teacher: ['dashboard', 'input', 'compute', 'view'],
+        counsellor: ['dashboard', 'counsellor', 'view'],
+        student: ['dashboard', 'view']
+      };
+
+      const permissions = rolePermissions[currentUser.role];
+      const tabsContainer = document.getElementById('tabsContainer');
+      tabsContainer.innerHTML = '';
+
+      const tabConfig = {
+        dashboard: { label: 'Dashboard', icon: '📊' },
+        school: { label: 'School Setup', icon: '🏫' },
+        input: { label: 'Student Input', icon: '✏️' },
+        compute: { label: 'Compute Results', icon: '🧮' },
+        view: { label: 'View Results', icon: '📋' },
+        counsellor: { label: 'Counselling', icon: '🧑‍⚕️' }
+      };
+
+      permissions.forEach((tab, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn';
+        if (index === 0) btn.classList.add('active');
+        btn.textContent = `${tabConfig[tab].icon} ${tabConfig[tab].label}`;
+        btn.onclick = (e) => switchTab(e, tab);
+        tabsContainer.appendChild(btn);
+      });
+
+      loadSchoolInfo();
+      renderDashboard();
+    }
+
+    function switchTab(event, tabName, isInitial = false) {
+      if (!isInitial && event) event.preventDefault();
+      
+      document.querySelectorAll(".tab-content").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
+
+      const tab = document.getElementById(tabName);
+      if (tab) {
+        tab.classList.add("active");
+        if (event) event.target.classList.add("active");
+
+        if (tabName === 'view') {
+          viewResults();
+        } else if (tabName === 'dashboard') {
+          renderDashboard();
+        } else if (tabName === 'counsellor') {
+          renderCounsellor();
+        }
+      }
+    }
+
+    async function loadSchoolInfo() {
+      try {
+        const response = await apiCall('/school');
+        const school = response.school;
+
+        document.getElementById('schoolName').value = school.name || '';
+        document.getElementById('schoolAddress').value = school.address || '';
+        document.getElementById('schoolEmail').value = school.email || '';
+        document.getElementById('schoolPhone').value = school.phone || '';
+        document.getElementById('principalName').value = school.principalName || '';
+        document.getElementById('formMasterName').value = school.formMasterName || '';
+
+        if (school.logo) {
+          document.getElementById('logoPreview').src = school.logo;
+          document.getElementById('logoPreview').style.display = 'block';
+        }
+        if (school.principalSignature) {
+          document.getElementById('principalSigPreview').src = school.principalSignature;
+          document.getElementById('principalSigPreview').style.display = 'block';
+        }
+        if (school.formMasterSignature) {
+          document.getElementById('formMasterSigPreview').src = school.formMasterSignature;
+          document.getElementById('formMasterSigPreview').style.display = 'block';
+        }
+      } catch (error) {
+        console.log('School info not loaded yet');
+      }
+    }
+
+    async function renderDashboard() {
+      const content = document.getElementById('dashboardContent');
+      
+      try {
+        const response = await apiCall('/students');
+        const students = response.students || [];
+
+        let dashboardHTML = '<div class="dashboard-grid">';
+
+        if (currentUser.role === 'admin') {
+          const totalStudents = students.length;
+          const computedStudents = students.filter(s => s.computed).length;
+          const avgScore = students.length > 0 
+            ? (students.filter(s => s.computed).reduce((sum, s) => sum + parseFloat(s.average), 0) / (computedStudents || 1)).toFixed(2)
+            : 0;
+
+          dashboardHTML += `
+            <div class="stat-card">
+              <div class="icon">👥</div>
+              <div class="number">${totalStudents}</div>
+              <div class="label">Total Students</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">✅</div>
+              <div class="number">${computedStudents}</div>
+              <div class="label">Computed Results</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">📈</div>
+              <div class="number">${avgScore}%</div>
+              <div class="label">Average Score</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">🏆</div>
+              <div class="number">${students.filter(s => s.computed && s.average >= 70).length}</div>
+              <div class="label">Excellent Performers</div>
+            </div>
+          `;
+        } else if (currentUser.role === 'teacher') {
+          const classStudents = students.filter(s => s.className === currentUser.assignedClass);
+          const classComputed = classStudents.filter(s => s.computed).length;
+          const classAvg = classStudents.length > 0
+            ? (classStudents.filter(s => s.computed).reduce((sum, s) => sum + parseFloat(s.average), 0) / (classComputed || 1)).toFixed(2)
+            : 0;
+          
+          dashboardHTML += `
+            <div class="stat-card">
+              <div class="icon">👥</div>
+              <div class="number">${classStudents.length}</div>
+              <div class="label">Students in ${currentUser.assignedClass}</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">✅</div>
+              <div class="number">${classComputed}</div>
+              <div class="label">Results Computed</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">📈</div>
+              <div class="number">${classAvg}%</div>
+              <div class="label">Class Average</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">🏆</div>
+              <div class="number">${classStudents.filter(s => s.computed && s.average >= 70).length}</div>
+              <div class="label">Top Performers</div>
+            </div>
+          `;
+        } else if (currentUser.role === 'counsellor') {
+          const needsCounselling = students.filter(s => {
+            if (!s.computed) return false;
+            const affectiveValues = Object.values(s.affective);
+            const affectiveAvg = affectiveValues.reduce((a, b) => a + b, 0) / affectiveValues.length;
+            return s.average < 50 || affectiveAvg < 3;
+          }).length;
+
+          dashboardHTML += `
+            <div class="stat-card">
+              <div class="icon">👥</div>
+              <div class="number">${students.length}</div>
+              <div class="label">Total Students</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">⚠️</div>
+              <div class="number">${needsCounselling}</div>
+              <div class="label">Need Attention</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">📉</div>
+              <div class="number">${students.filter(s => s.computed && s.average < 50).length}</div>
+              <div class="label">Poor Performance</div>
+            </div>
+            <div class="stat-card">
+              <div class="icon">😊</div>
+              <div class="number">${students.filter(s => {
+                if (!s.computed) return false;
+                const affectiveValues = Object.values(s.affective);
+                const affectiveAvg = affectiveValues.reduce((a, b) => a + b, 0) / affectiveValues.length;
+                return affectiveAvg >= 4;
+              }).length}</div>
+              <div class="label">Good Conduct</div>
+            </div>
+          `;
+        } else if (currentUser.role === 'student') {
+          const studentData = students.find(s => s.admNo === currentUser.username);
+          if (studentData && studentData.computed) {
+            const rank = students.filter(s => s.computed && s.className === studentData.className)
+              .sort((a, b) => b.average - a.average)
+              .findIndex(s => s.admNo === studentData.admNo) + 1;
+            
+            dashboardHTML += `
+              <div class="stat-card">
+                <div class="icon">📊</div>
+                <div class="number">${studentData.average}%</div>
+                <div class="label">Your Average</div>
+              </div>
+              <div class="stat-card">
+                <div class="icon">🏅</div>
+                <div class="number">${rank}</div>
+                <div class="label">Class Position</div>
+              </div>
+              <div class="stat-card">
+                <div class="icon">📚</div>
+                <div class="number">${studentData.subjects.length}</div>
+                <div class="label">Total Subjects</div>
+              </div>
+              <div class="stat-card">
+                <div class="icon">⭐</div>
+                <div class="number">${studentData.subjects.filter(s => s.grade === 'A').length}</div>
+                <div class="label">Grade A's</div>
+              </div>
+            `;
+          } else {
+            dashboardHTML += `
+              <div class="info">
+                <p><strong>Welcome, Student!</strong></p>
+                <p>Your results are not yet available. Please check back later or contact your teacher.</p>
+              </div>
+            `;
+          }
+        }
+
+        dashboardHTML += '</div>';
+        content.innerHTML = dashboardHTML;
+      } catch (error) {
+        content.innerHTML = `<div class="error">Error loading dashboard: ${error.message}</div>`;
+      }
+    }
+
+    async function renderCounsellor() {
+      const content = document.getElementById('counsellorContent');
+      
+      try {
+        const response = await apiCall('/students');
+        const students = response.students || [];
+        
+        const needsAttention = students.filter(s => {
+          if (!s.computed) return false;
+          const affectiveValues = Object.values(s.affective);
+          const affectiveAvg = affectiveValues.reduce((a, b) => a + b, 0) / affectiveValues.length;
+          return s.average < 60 || affectiveAvg < 3;
+        });
+
+        let html = '<div class="info"><p><strong>Students Requiring Attention:</strong> Students with poor academic performance (below 60%) or behavioral concerns (conduct rating below 3).</p></div>';
+
+        if (needsAttention.length === 0) {
+          html += '<div class="success"><p>No students currently require counselling attention.</p></div>';
+        } else {
+          html += '<table><thead><tr><th>Name</th><th>Admission No</th><th>Class</th><th>Average</th><th>Conduct Rating</th><th>Concern</th></tr></thead><tbody>';
+          
+          needsAttention.forEach(student => {
+            const affectiveValues = Object.values(student.affective);
+            const affectiveAvg = (affectiveValues.reduce((a, b) => a + b, 0) / affectiveValues.length).toFixed(1);
+            
+            let concern = [];
+            if (student.average < 60) concern.push('Academic Performance');
+            if (affectiveAvg < 3) concern.push('Behavior/Conduct');
+            
+            html += `
+              <tr>
+                <td>${student.name}</td>
+                <td>${student.admNo}</td>
+                <td>${student.className}</td>
+                <td><span class="grade-badge ${student.average >= 50 ? 'grade-D' : 'grade-F'}">${student.average}%</span></td>
+                <td><span class="grade-badge rating-${Math.round(affectiveAvg)}">${affectiveAvg}</span></td>
+                <td>${concern.join(', ')}</td>
+              </tr>
+            `;
+          });
+          
+          html += '</tbody></table>';
+        }
+
+        content.innerHTML = html;
+      } catch (error) {
+        content.innerHTML = `<div class="error">Error loading counselling data: ${error.message}</div>`;
+      }
+    }
+
+    async function saveSchoolInfo() {
+      try {
+        const schoolData = {
+          name: document.getElementById("schoolName").value.trim(),
+          address: document.getElementById("schoolAddress").value.trim(),
+          email: document.getElementById("schoolEmail").value.trim(),
+          phone: document.getElementById("schoolPhone").value.trim(),
+          principalName: document.getElementById("principalName").value.trim(),
+          formMasterName: document.getElementById("formMasterName").value.trim(),
+        };
+
+        if (!schoolData.name) {
+          showMessage('Please enter school name', 'error');
+          return;
+        }
+
+        await apiCall('/school', 'PUT', schoolData);
+        showMessage('School information saved successfully!', 'success');
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    }
+
+    document.getElementById("schoolLogo").addEventListener("change", async function (e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = async function (event) {
+          try {
+            await apiCall('/school/logo', 'PUT', { logo: event.target.result });
+            document.getElementById("logoPreview").src = event.target.result;
+            document.getElementById("logoPreview").style.display = "block";
+            showMessage('Logo uploaded successfully!', 'success');
+          } catch (error) {
+            showMessage(error.message, 'error');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("principalSignature").addEventListener("change", async function (e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = async function (event) {
+          try {
+            await apiCall('/school/principal-signature', 'PUT', { signature: event.target.result });
+            document.getElementById("principalSigPreview").src = event.target.result;
+            document.getElementById("principalSigPreview").style.display = "block";
+            showMessage('Principal signature uploaded successfully!', 'success');
+          } catch (error) {
+            showMessage(error.message, 'error');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("formMasterSignature").addEventListener("change", async function (e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = async function (event) {
+          try {
+            await apiCall('/school/formmaster-signature', 'PUT', { signature: event.target.result });
+            document.getElementById("formMasterSigPreview").src = event.target.result;
+            document.getElementById("formMasterSigPreview").style.display = "block";
+            showMessage('Form master signature uploaded successfully!', 'success');
+          } catch (error) {
+            showMessage(error.message, 'error');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("studentPassport").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      const passportImg = document.getElementById("passportPreview");
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          passportImg.src = event.target.result;
+          passportImg.style.display = "inline-block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        passportImg.src = "";
+        passportImg.style.display = "none";
+      }
+    });
+
+    function addSubject(subjectName = "") {
+      const container = document.getElementById("subjectsContainer");
+      const entry = document.createElement("div");
+      entry.className = "subject-entry";
+      entry.innerHTML = `
+        <div class="subject-grid">
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Subject" value="${subjectName}" class="subjectName" required />
+          </div>
+          <div class="form-group">
+            <label>Class Work</label>
+            <input type="number" min="0" max="10" placeholder="0-10" class="classWork" required />
+          </div>
+          <div class="form-group">
+            <label>Assignment</label>
+            <input type="number" min="0" max="10" placeholder="0-10" class="assignment" required />
+          </div>
+          <div class="form-group">
+            <label>Project</label>
+            <input type="number" min="0" max="20" placeholder="0-20" class="project" required />
+          </div>
+          <div class="form-group">
+            <label>Exam</label>
+            <input type="number" min="0" max="60" placeholder="0-60" class="exam" required />
+          </div>
+        </div>
+        <button type="button" class="btn-danger" onclick="this.parentElement.remove()">Remove</button>
+      `;
+      container.appendChild(entry);
+    }
+
+    function initializeSubjects() {
+      const sampleSubjects = [
+        "Chemistry", "English Language", "Physics", "Civic Education",
+        "Animal Husbandry", "Biology", "Further Mathematics",
+        "Agricultural Science", "Computer Studies", "Mathematics", "Geography"
+      ];
+
+      const container = document.getElementById("subjectsContainer");
+      container.innerHTML = "";
+      sampleSubjects.forEach((subject) => addSubject(subject));
+    }
+
+    function clearForm() {
+      document.getElementById("studentName").value = "";
+      document.getElementById("admNo").value = "";
+      document.getElementById("className").selectedIndex = 0;
+      document.getElementById("term").selectedIndex = 0;
+      document.getElementById("session").value = "";
+      document.getElementById("studentPassport").value = "";
+      document.getElementById("passportPreview").src = "";
+      document.getElementById("passportPreview").style.display = "none";
+      
+      document.getElementById("affectivePunctuality").value = "";
+      document.getElementById("affectiveHonesty").value = "";
+      document.getElementById("affectiveObedience").value = "";
+      document.getElementById("affectiveCooperation").value = "";
+      document.getElementById("psychomotorSports").value = "";
+      document.getElementById("psychomotorHandwriting").value = "";
+      document.getElementById("psychomotorArtistic").value = "";
+      document.getElementById("psychomotorMusical").value = "";
+      
+      initializeSubjects();
+    }
+
+    window.addEventListener("load", function() {
+      initializeSubjects();
+    });
+
+    async function saveData() {
+      const subjects = [];
+      const subjectsEls = document.querySelectorAll(".subject-entry");
+
+      if (subjectsEls.length === 0) {
+        showMessage("Please add at least one subject", 'error');
+        return;
+      }
+
+      let valid = true;
+
+      subjectsEls.forEach((entry) => {
+        const name = entry.querySelector(".subjectName").value.trim();
+        const classWork = parseFloat(entry.querySelector(".classWork").value) || 0;
+        const assignment = parseFloat(entry.querySelector(".assignment").value) || 0;
+        const project = parseFloat(entry.querySelector(".project").value) || 0;
+        const exam = parseFloat(entry.querySelector(".exam").value) || 0;
+
+        if (!name) {
+          valid = false;
+          showMessage("Please enter subject name", 'error');
+          return;
+        }
+
+        if (classWork > 10 || assignment > 10 || project > 20 || exam > 60) {
+          valid = false;
+          showMessage(`Invalid scores for ${name}. Check maximum values.`, 'error');
+          return;
+        }
+
+        subjects.push({ name, classWork, assignment, project, exam });
+      });
+
+      if (!valid) return;
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const admNo = document.getElementById("admNo").value.trim();
+      const className = document.getElementById("className").value;
+      const term = document.getElementById("term").value;
+      const session = document.getElementById("session").value.trim();
+      const passportImg = document.getElementById("passportPreview").src;
+
+      if (!studentName || !admNo || !session) {
+        showMessage("Please fill in all student information fields", 'error');
+        return;
+      }
+
+      const affective = {
+        punctuality: parseInt(document.getElementById("affectivePunctuality").value) || 0,
+        honesty: parseInt(document.getElementById("affectiveHonesty").value) || 0,
+        obedience: parseInt(document.getElementById("affectiveObedience").value) || 0,
+        cooperation: parseInt(document.getElementById("affectiveCooperation").value) || 0
+      };
+
+      const psychomotor = {
+        sports: parseInt(document.getElementById("psychomotorSports").value) || 0,
+        handwriting: parseInt(document.getElementById("psychomotorHandwriting").value) || 0,
+        artistic: parseInt(document.getElementById("psychomotorArtistic").value) || 0,
+        musical: parseInt(document.getElementById("psychomotorMusical").value) || 0
+      };
+
+      const studentData = {
+        name: studentName,
+        admNo,
+        className,
+        term,
+        session,
+        subjects,
+        affective,
+        psychomotor,
+        passport: passportImg,
+      };
+
+      try {
+        await apiCall('/students', 'POST', studentData);
+        showMessage("Student data saved successfully!", 'success');
+        clearForm();
+        renderDashboard();
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    }
+
+    async function computeResults() {
+      try {
+        const response = await apiCall('/students/compute/results', 'POST');
+        document.getElementById("computeMessage").innerHTML = 
+          `<div class="success">${response.message}</div>`;
+        renderDashboard();
+      } catch (error) {
+        document.getElementById("computeMessage").innerHTML = 
+          `<div class="error">${error.message}</div>`;
+      }
+    }
+
+    async function viewResults() {
+      const container = document.getElementById("resultsContainer");
+      
+      try {
+        const response = await apiCall('/students');
+        let displayStudents = response.students.filter(s => s.computed);
+
+        if (currentUser.role === 'teacher') {
+          displayStudents = displayStudents.filter(s => s.className === currentUser.assignedClass);
+        } else if (currentUser.role === 'student') {
+          displayStudents = displayStudents.filter(s => s.admNo === currentUser.username);
+        }
+
+        if (displayStudents.length === 0) {
+          container.innerHTML = '<div class="error">No results available to view.</div>';
+          return;
+        }
+
+        container.innerHTML = "";
+
+        displayStudents.forEach((student, index) => {
+          const card = document.createElement("div");
+          card.className = "result-card";
+
+          let subjectsTableRows = "";
+          student.subjects.forEach((subject) => {
+            subjectsTableRows += `
+              <tr>
+                <td>${subject.name}</td>
+                <td>${subject.classWork}</td>
+                <td>${subject.assignment}</td>
+                <td>${subject.project}</td>
+                <td>${subject.exam}</td>
+                <td><strong>${subject.total}</strong></td>
+                <td><span class="grade-badge grade-${subject.grade}">${subject.grade}</span></td>
+                <td>${subject.remark}</td>
+              </tr>
+            `;
+          });
+
+          let affectiveRows = "";
+          affectiveRows += `<tr><td>Punctuality</td><td><span class="grade-badge rating-${student.affective.punctuality}">${student.affective.punctuality}</span></td><td>${domainRemarks[student.affective.punctuality] || ''}</td></tr>`;
+          affectiveRows += `<tr><td>Honesty</td><td><span class="grade-badge rating-${student.affective.honesty}">${student.affective.honesty}</span></td><td>${domainRemarks[student.affective.honesty] || ''}</td></tr>`;
+          affectiveRows += `<tr><td>Obedience</td><td><span class="grade-badge rating-${student.affective.obedience}">${student.affective.obedience}</span></td><td>${domainRemarks[student.affective.obedience] || ''}</td></tr>`;
+          affectiveRows += `<tr><td>Cooperation</td><td><span class="grade-badge rating-${student.affective.cooperation}">${student.affective.cooperation}</span></td><td>${domainRemarks[student.affective.cooperation] || ''}</td></tr>`;
+
+          let psychomotorRows = "";
+          psychomotorRows += `<tr><td>Sports & Games</td><td><span class="grade-badge rating-${student.psychomotor.sports}">${student.psychomotor.sports}</span></td><td>${domainRemarks[student.psychomotor.sports] || ''}</td></tr>`;
+          psychomotorRows += `<tr><td>Handwriting & Neatness</td><td><span class="grade-badge rating-${student.psychomotor.handwriting}">${student.psychomotor.handwriting}</span></td><td>${domainRemarks[student.psychomotor.handwriting] || ''}</td></tr>`;
+          psychomotorRows += `<tr><td>Artistic Skills</td><td><span class="grade-badge rating-${student.psychomotor.artistic}">${student.psychomotor.artistic}</span></td><td>${domainRemarks[student.psychomotor.artistic] || ''}</td></tr>`;
+          psychomotorRows += `<tr><td>Musical Skills</td><td><span class="grade-badge rating-${student.psychomotor.musical}">${student.psychomotor.musical}</span></td><td>${domainRemarks[student.psychomotor.musical] || ''}</td></tr>`;
+
+          card.innerHTML = `
+            <h3 style="color: #667eea; margin-bottom: 20px;">📋 Student Result Sheet</h3>
+            
+            <div class="result-header">
+              <div class="result-item">
+                <label>Student Name</label>
+                <div class="value" style="font-size: 1.2em;">${student.name}</div>
+              </div>
+              <div class="result-item">
+                <label>Admission No</label>
+                <div class="value" style="font-size: 1.2em;">${student.admNo}</div>
+              </div>
+              <div class="result-item">
+                <label>Class</label>
+                <div class="value">${student.className}</div>
+              </div>
+              <div class="result-item">
+                <label>Term</label>
+                <div class="value">${student.term}</div>
+              </div>
+              <div class="result-item">
+                <label>Session</label>
+                <div class="value">${student.session}</div>
+              </div>
+              <div class="result-item">
+                <label>Average Score</label>
+                <div class="value">${student.average}%</div>
+              </div>
+            </div>
+
+            <h4 style="color: #667eea; margin: 20px 0 10px 0;">Academic Performance</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>C/W (10)</th>
+                  <th>Assgn (10)</th>
+                  <th>Proj (20)</th>
+                  <th>Exam (60)</th>
+                  <th>Total (100)</th>
+                  <th>Grade</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${subjectsTableRows}
+              </tbody>
+            </table>
+
+            <h4 style="color: #667eea; margin: 20px 0 10px 0;">Affective Domain (Character & Conduct)</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Rating</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${affectiveRows}
+              </tbody>
+            </table>
+
+            <h4 style="color: #667eea; margin: 20px 0 10px 0;">Psychomotor Domain (Skills & Abilities)</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Skill</th>
+                  <th>Rating</th>
+                  <th>Remark</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${psychomotorRows}
+              </tbody>
+            </table>
+
+            <div style="background: #f0f7ff; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #667eea;">
+              <h4 style="color: #667eea; margin-bottom: 10px;">Teacher's Comment</h4>
+              <p style="color: #333; line-height: 1.6;">${student.autoComment}</p>
+            </div>
+
+            <div class="btn-group no-print">
+              <button class="btn-print" onclick="printResult('${student._id}')">🖨️ Print Result</button>
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+      } catch (error) {
+        container.innerHTML = `<div class="error">Error loading results: ${error.message}</div>`;
+      }
+    }
+
+    async function printResult(studentId) {
+      try {
+        const response = await apiCall(`/students/${studentId}/results`);
+        const student = response.student;
+
+        if (!student || !student.computed) {
+          showMessage("Result not computed yet!", 'error');
+          return;
+        }
+
+        const printWindow = window.open('', '_blank');
+        
+        let subjectsTableRows = "";
+        student.subjects.forEach((subject) => {
+          subjectsTableRows += `
+            <tr>
+              <td>${subject.name}</td>
+              <td>${subject.classWork}</td>
+              <td>${subject.assignment}</td>
+              <td>${subject.project}</td>
+              <td>${subject.exam}</td>
+              <td><strong>${subject.total}</strong></td>
+              <td><span class="grade-badge grade-${subject.grade}">${subject.grade}</span></td>
+              <td>${subject.remark}</td>
+            </tr>
+          `;
+        });
+
+        let affectiveRows = "";
+        affectiveRows += `<tr><td>Punctuality</td><td><span class="grade-badge rating-${student.affective.punctuality}">${student.affective.punctuality}</span></td><td>${domainRemarks[student.affective.punctuality] || ''}</td></tr>`;
+        affectiveRows += `<tr><td>Honesty</td><td><span class="grade-badge rating-${student.affective.honesty}">${student.affective.honesty}</span></td><td>${domainRemarks[student.affective.honesty] || ''}</td></tr>`;
+        affectiveRows += `<tr><td>Obedience</td><td><span class="grade-badge rating-${student.affective.obedience}">${student.affective.obedience}</span></td><td>${domainRemarks[student.affective.obedience] || ''}</td></tr>`;
+        affectiveRows += `<tr><td>Cooperation</td><td><span class="grade-badge rating-${student.affective.cooperation}">${student.affective.cooperation}</span></td><td>${domainRemarks[student.affective.cooperation] || ''}</td></tr>`;
+
+        let psychomotorRows = "";
+        psychomotorRows += `<tr><td>Sports & Games</td><td><span class="grade-badge rating-${student.psychomotor.sports}">${student.psychomotor.sports}</span></td><td>${domainRemarks[student.psychomotor.sports] || ''}</td></tr>`;
+        psychomotorRows += `<tr><td>Handwriting & Neatness</td><td><span class="grade-badge rating-${student.psychomotor.handwriting}">${student.psychomotor.handwriting}</span></td><td>${domainRemarks[student.psychomotor.handwriting] || ''}</td></tr>`;
+        psychomotorRows += `<tr><td>Artistic Skills</td><td><span class="grade-badge rating-${student.psychomotor.artistic}">${student.psychomotor.artistic}</span></td><td>${domainRemarks[student.psychomotor.artistic] || ''}</td></tr>`;
+        psychomotorRows += `<tr><td>Musical Skills</td><td><span class="grade-badge rating-${student.psychomotor.musical}">${student.psychomotor.musical}</span></td><td>${domainRemarks[student.psychomotor.musical] || ''}</td></tr>`;
+
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Result Sheet - ${student.name}</title>
+            <style>
+              * { margin: 0; padding: 0; box-sizing: border-box; }
+              body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: white; }
+              .print-container { max-width: 800px; margin: 0 auto; }
+              table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9em; }
+              th { background: #667eea; color: white; padding: 10px; text-align: left; }
+              td { padding: 8px; border: 1px solid #ddd; }
+              tr:nth-child(even) { background: #f9f9f9; }
+              h2 { color: #667eea; margin-top: 20px; margin-bottom: 10px; }
+              .grade-badge { display: inline-block; padding: 4px 8px; border-radius: 15px; font-weight: 600; }
+              .grade-A { background: #d4edda; color: #155724; }
+              .grade-B { background: #cfe2ff; color: #084298; }
+              .grade-C { background: #fff3cd; color: #664d03; }
+              .grade-D { background: #f8d7da; color: #842029; }
+              .grade-F { background: #f5c2c7; color: #842029; }
+              .rating-5 { background: #d4edda; color: #155724; }
+              .rating-4 { background: #cfe2ff; color: #084298; }
+              .rating-3 { background: #fff3cd; color: #664d03; }
+              .rating-2 { background: #f8d7da; color: #842029; }
+              .rating-1 { background: #f5c2c7; color: #842029; }
+              .info { background: #f0f7ff; padding: 15px; border-radius: 8px; margin-top: 20px; }
+              .info h3 { color: #667eea; margin-bottom: 10px; }
+              .student-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+              .student-info div { padding: 10px; background: #f9f9f9; border-radius: 5px; }
+              .label { font-weight: 600; color: #667eea; font-size: 0.9em; }
+              .value { color: #333; margin-top: 5px; }
+              @media print { body { padding: 0; } }
+            </style>
+          </head>
+          <body>
+            <div class="print-container">
+              <h2 style="text-align: center; border-bottom: 3px solid #667eea; padding-bottom: 10px;">STUDENT RESULT SHEET</h2>
+              
+              <div class="student-info">
+                <div><div class="label">Student Name:</div><div class="value">${student.name}</div></div>
+                <div><div class="label">Admission No:</div><div class="value">${student.admNo}</div></div>
+                <div><div class="label">Class:</div><div class="value">${student.className}</div></div>
+                <div><div class="label">Term:</div><div class="value">${student.term}</div></div>
+                <div><div class="label">Session:</div><div class="value">${student.session}</div></div>
+                <div><div class="label">Average Score:</div><div class="value">${student.average}%</div></div>
+              </div>
+
+              <h2>Academic Performance</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>C/W (10)</th>
+                    <th>Assgn (10)</th>
+                    <th>Proj (20)</th>
+                    <th>Exam (60)</th>
+                    <th>Total (100)</th>
+                    <th>Grade</th>
+                    <th>Remark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${subjectsTableRows}
+                </tbody>
+              </table>
+
+              <h2>Affective Domain (Character & Conduct)</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Rating</th>
+                    <th>Remark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${affectiveRows}
+                </tbody>
+              </table>
+
+              <h2>Psychomotor Domain (Skills & Abilities)</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Skill</th>
+                    <th>Rating</th>
+                    <th>Remark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${psychomotorRows}
+                </tbody>
+              </table>
+
+              <div class="info">
+                <h3>Teacher's Comment</h3>
+                <p>${student.autoComment}</p>
+              </div>
+            </div>
+
+            <script>
+              window.onload = function() {
+                window.print();
+                setTimeout(() => window.close(), 1000);
+              };
+            </script>
+          </body>
+          </html>
+        `);
+        
+        printWindow.document.close();
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    }
+
+    // Check if already logged in
+    window.addEventListener('load', () => {
+      if (authToken) {
+        // Could verify token here
+      }
+    });
+  </script>
+</body>
+</html>
